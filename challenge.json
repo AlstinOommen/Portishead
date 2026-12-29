@@ -1,0 +1,126 @@
+{
+  "correct": 11,
+  "total": 24,
+  "cases": [
+    [
+      "the quiet train returns to the lake",
+      "calm",
+      "calm"
+    ],
+    [
+      "the hollow train returns to the lake",
+      "loss",
+      "calm"
+    ],
+    [
+      "the bright train returns to the lake",
+      "joy",
+      "calm"
+    ],
+    [
+      "the sharp train returns to the lake",
+      "tension",
+      "calm"
+    ],
+    [
+      "a quiet lamp turns in the wind",
+      "calm",
+      "calm"
+    ],
+    [
+      "a hollow lamp turns in the wind",
+      "loss",
+      "loss"
+    ],
+    [
+      "a bright lamp turns in the wind",
+      "joy",
+      "joy"
+    ],
+    [
+      "a sharp lamp turns in the wind",
+      "tension",
+      "tension"
+    ],
+    [
+      "i hear a quiet clock behind the door",
+      "calm",
+      "calm"
+    ],
+    [
+      "i hear a hollow clock behind the door",
+      "loss",
+      "tension"
+    ],
+    [
+      "i hear a bright clock behind the door",
+      "joy",
+      "tension"
+    ],
+    [
+      "i hear a sharp clock behind the door",
+      "tension",
+      "tension"
+    ],
+    [
+      "a quiet boat slips beneath the bridge",
+      "calm",
+      "calm"
+    ],
+    [
+      "a hollow boat slips beneath the bridge",
+      "loss",
+      "calm"
+    ],
+    [
+      "a bright boat slips beneath the bridge",
+      "joy",
+      "calm"
+    ],
+    [
+      "a sharp boat slips beneath the bridge",
+      "tension",
+      "calm"
+    ],
+    [
+      "the quiet radio fills the room",
+      "calm",
+      "calm"
+    ],
+    [
+      "the hollow radio fills the room",
+      "loss",
+      "calm"
+    ],
+    [
+      "the bright radio fills the room",
+      "joy",
+      "calm"
+    ],
+    [
+      "the sharp radio fills the room",
+      "tension",
+      "calm"
+    ],
+    [
+      "a quiet street forgets the rain",
+      "calm",
+      "calm"
+    ],
+    [
+      "a hollow street forgets the rain",
+      "loss",
+      "calm"
+    ],
+    [
+      "a bright street forgets the rain",
+      "joy",
+      "joy"
+    ],
+    [
+      "a sharp street forgets the rain",
+      "tension",
+      "calm"
+    ]
+  ]
+}

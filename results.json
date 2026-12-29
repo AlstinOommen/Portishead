@@ -1,0 +1,71 @@
+{
+  "train_pairs": 320,
+  "held_pairs": 80,
+  "tokens": 255,
+  "majority": 0.25,
+  "history": [
+    {
+      "epoch": 5,
+      "full": 1.0,
+      "redacted": 1.0,
+      "reply_nats": 3.2862603664398193,
+      "shuffled_nats": 3.283318042755127
+    },
+    {
+      "epoch": 10,
+      "full": 1.0,
+      "redacted": 1.0,
+      "reply_nats": 2.328948497772217,
+      "shuffled_nats": 2.3297059535980225
+    },
+    {
+      "epoch": 15,
+      "full": 1.0,
+      "redacted": 1.0,
+      "reply_nats": 1.5104953050613403,
+      "shuffled_nats": 1.5120513439178467
+    },
+    {
+      "epoch": 20,
+      "full": 1.0,
+      "redacted": 1.0,
+      "reply_nats": 0.9871129989624023,
+      "shuffled_nats": 0.988884449005127
+    },
+    {
+      "epoch": 25,
+      "full": 1.0,
+      "redacted": 1.0,
+      "reply_nats": 0.7732139229774475,
+      "shuffled_nats": 0.7763333320617676
+    },
+    {
+      "epoch": 30,
+      "full": 1.0,
+      "redacted": 1.0,
+      "reply_nats": 0.6817772388458252,
+      "shuffled_nats": 0.6988548040390015
+    },
+    {
+      "epoch": 35,
+      "full": 1.0,
+      "redacted": 1.0,
+      "reply_nats": 0.6120066046714783,
+      "shuffled_nats": 0.6890766620635986
+    },
+    {
+      "epoch": 40,
+      "full": 1.0,
+      "redacted": 1.0,
+      "reply_nats": 0.5492271780967712,
+      "shuffled_nats": 0.7160815000534058
+    },
+    {
+      "epoch": 45,
+      "full": 1.0,
+      "redacted": 1.0,
+      "reply_nats": 0.5036803483963013,
+      "shuffled_nats": 0.7713649272918701
+    }
+  ]
+}
