@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portishead</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(92%,1080px);font:17px/1.5 'Segoe UI',sans-serif;color:var(--ink);background:var(--paper)}
+header,form,.line{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+header{padding:23px 0;border-bottom:1px solid currentColor}
+h1,h2,p{margin:0}h1{letter-spacing:-1px;line-height:1.08}h2,label,small,header{font:14px/1.6 Consolas,monospace}
+h2{letter-spacing:1px;text-transform:uppercase}label{display:grid;gap:4px;min-width:0}
+form{align-items:end;margin:24px 0}input,button,select{font:inherit;color:inherit;border:1px solid currentColor;background:transparent;padding:9px}
+input{min-width:0;max-width:100%;accent-color:var(--ink)}input[type=range]{height:42px;padding:0}
+button{background:var(--ink);color:var(--paper);cursor:pointer;font-weight:600;padding:9px 18px}
+button:disabled{opacity:.5}.grow{flex:1;min-width:min(270px,100%)}#status{font-weight:600;margin:10px 0}
+footer{margin:24px 0 40px;padding-top:16px;border-top:1px solid currentColor;font-size:14px}
+@media(max-width:700px){form{gap:8px}header{gap:6px}input[type=range]{width:115px}h1{font-size:30px}}
+
+:root{--ink:#412428;--paper:#f5eee2}
+h1{font:italic 47px Georgia,serif}.stanza{border-block:1px solid #9d837a;padding:35px 0;font:clamp(23px,3.5vw,43px)/1.42 Georgia,serif;overflow-wrap:anywhere}
+#answer{color:#9e432d;font-style:italic;margin-left:7%}
+#scores{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin:14px 0 28px}
+#scores strong{display:block;font:32px Georgia,serif}#scores i{display:block;height:7px;background:#993e2e;margin-top:10px}
+.line{margin-top:24px}.presets button{background:none;color:var(--ink);border:0;border-bottom:1px dotted;padding:4px 0;margin-right:24px;font:italic 19px Georgia,serif}
+@media(max-width:650px){#scores{grid-template-columns:1fr 1fr}}
+</style>
+
+<header><h1>Portishead</h1><span>Original verse studies &nbsp; / &nbsp; 01</span></header>
+<form>
+<label class="grow">First line<input type="text" name="prompt" value="a quiet clock forgets the hour" maxlength="120"></label>
+<label><span>Temperature <output id="temperatureValue"></output></span><input name="temperature" type="range" min=".1" max="2" step=".1" value=".9"></label>
+<label>Seed<input type="number" name="seed" min="0" max="99999" value="7"></label><button>Write a reply</button></form>
+<div role="status" id="status"></div>
+<main id="result" hidden>
+<div class="stanza"><p id="line"></p><p id="answer"></p></div>
+<div class="line"><h2>First line · TextCNN scores</h2><small id="rule"></small></div>
+<div id="scores"></div><p id="unknown"></p></main>
+<div class="presets"><button>the quiet train returns to the lake</button><button>the sharp train returns to the lake</button><button>i miss the garden in november</button></div>
+<footer>Change one word to compare the seed rule and the classifier. A separate two-layer LSTM writes the reply. Both models learn from original fragments and can repeat them.</footer>
+
+<script>
+const $=id=>document.getElementById(id), form=document.querySelector('form')
+let serial=0,timer,record
+function labels(){for(const e of form.querySelectorAll('input[type=range]')) $(e.name+'Value').textContent=e.value}
+function schedule(){
+  clearTimeout(timer)
+  serial++
+  labels()
+  $('result').hidden=true
+  $('status').textContent="Updating…"
+  timer=setTimeout(submit,200)
+}
+async function submit(){
+ clearTimeout(timer)
+ const id=++serial,args={}
+ for(const el of form.elements)if(el.name)args[el.name]=el.type==='text'?el.value:Number(el.value)
+ $('status').textContent='Running on CPU…'
+ $('result').hidden=true
+ try{
+  const res=await fetch('/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(args)})
+  const data=await res.json()
+  if(id!==serial)return
+  if(!res.ok)throw Error(data.error||'Request failed')
+  record=data
+  $('result').hidden=false
+  draw(data,args)
+  $('status').textContent=''
+ }catch(e){if(id===serial)$('status').textContent=e.message}
+}
+form.oninput=schedule
+form.onsubmit=e=>{e.preventDefault();submit()}
+
+document.querySelectorAll('.presets button').forEach(b=>b.onclick=()=>{form.elements.prompt.value=b.textContent;submit()})
+function draw(r,a){
+ $('line').textContent=a.prompt
+ $('answer').textContent=r.reply
+ $('rule').textContent='Seed vote · '+r.vote
+ $('unknown').textContent=r.unknown.length?'Unknown words: '+r.unknown.join(', '):''
+ $('scores').replaceChildren(...Object.entries(r.mood).map(([m,v])=>{
+  const box=document.createElement('div'),bar=document.createElement('i'),value=document.createElement('strong')
+  value.textContent=(v*100).toFixed(1)+'%'
+  bar.style.width=(v*100)+'%'
+  box.append(m,value,bar)
+  return box
+ }))
+}
+
+labels();submit()
+</script></html>
